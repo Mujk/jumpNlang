@@ -63,8 +63,14 @@ impl Code {
 
         Self { source, pos }
     }
+
+    pub fn is_running(&self) -> bool {
+        self.pos.len() > 0
+    }
 }
 
 pub fn run(code: Code) {
-    println!("Run code!");
+    while code.is_running() {
+        println!("Run code!");
+    }
 }
