@@ -1,7 +1,6 @@
 use std::{env, process};
 
-use jump_n_lang::Code;
-use jump_n_lang::Config;
+use jump_n_lang::{Code, Config, run};
 
 fn main() {
     let config = Config::build(env::args()).unwrap_or_else(|err| {
@@ -10,4 +9,5 @@ fn main() {
     });
 
     let code = Code::build(config);
+    run(code);
 }

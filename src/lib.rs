@@ -60,3 +60,7 @@ impl Code {
         Self { source, pos }
     }
 }
+
+pub fn run(code: Code) {
+    println!("Run code!");
+}
