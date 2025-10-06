@@ -20,11 +20,12 @@ impl Config {
 struct Player {
     x: usize,
     y: usize,
+    direction: i16,
 }
 
 impl Player {
     fn new(x: usize, y: usize) -> Self {
-        Self { x, y }
+        Self { x, y, direction: 1 }
     }
 }
 
