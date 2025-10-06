@@ -81,7 +81,22 @@ impl Code {
     }
 }
 
+struct Item {
+    value: i32,
+}
+
+struct Hand {
+    item: Option<Item>,
+}
+
+struct Backpack {
+    items: Vec<Item>,
+}
+
 pub fn run(mut code: Code) {
+    let mut hand = Hand { item: None };
+    let mut backpack = Backpack { items: Vec::new() };
+
     while code.is_running() {
         code.update_positions();
         println!("Run code!");
