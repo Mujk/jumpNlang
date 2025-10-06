@@ -57,6 +57,10 @@ impl Code {
             }
         }
 
+        if pos.len() == 0 {
+            panic!("No starting point (!) in code");
+        }
+
         Self { source, pos }
     }
 }
