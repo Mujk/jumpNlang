@@ -93,6 +93,28 @@ struct Backpack {
     items: Vec<Item>,
 }
 
+enum Operator {
+    GoLeft,
+    GoRight,
+    Jump,
+    Ground,
+    End,
+    PutAway,
+    NextItem,
+    LastItem,
+    Print,
+    PrintChar,
+    Input,
+    Add,
+    Sub,
+    Mul,
+    Div,
+    Mod,
+    Process,
+    ProcessWait,
+    Itembox,
+}
+
 pub fn run(mut code: Code) {
     let mut hand = Hand { item: None };
     let mut backpack = Backpack { items: Vec::new() };
