@@ -20,12 +20,17 @@ impl Config {
 struct Player {
     x: usize,
     y: usize,
-    direction: i16,
+    direction: i32,
 }
 
 impl Player {
     fn new(x: usize, y: usize) -> Self {
         Self { x, y, direction: 1 }
+    }
+
+    fn update_position(&mut self) {
+        let new_position = self.x as i32 + self.direction;
+        self.x = new_position as usize;
     }
 }
 
@@ -68,10 +73,17 @@ impl Code {
     pub fn is_running(&self) -> bool {
         self.players.len() > 0
     }
+
+    pub fn update_positions(&mut self) {
+        for player in &mut self.players {
+            player.update_position();
+        }
+    }
 }
 
-pub fn run(code: Code) {
+pub fn run(mut code: Code) {
     while code.is_running() {
+        code.update_positions();
         println!("Run code!");
     }
 }
