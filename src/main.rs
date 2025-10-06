@@ -8,6 +8,10 @@ fn main() {
         process::exit(1);
     });
 
-    let code = Code::build(config);
+    let code = Code::build(config).unwrap_or_else(|err| {
+        eprintln!("Problem parsing code: {err}");
+        process::exit(1);
+    });
+
     run(code);
 }

@@ -50,7 +50,7 @@ pub struct Code {
 }
 
 impl Code {
-    pub fn build(config: Config) -> Self {
+    pub fn build(config: Config) -> Result<Self, &'static str> {
         let file = File::open(config.file).expect("Should have been able to read the file");
         let reader = BufReader::new(file);
 
@@ -95,16 +95,16 @@ impl Code {
                         itembox_value.clear();
                         is_itembox = false
                     }
-                    _ => panic!("Illegal operator"),
+                    _ => return Err("Illegal operator"),
                 }
             }
         }
 
         if players.len() == 0 {
-            panic!("No starting point (!) in code");
+            return Err("No starting point (!) in code");
         }
 
-        Self { source, players }
+        Ok(Self { source, players })
     }
 
     pub fn is_running(&self) -> bool {
