@@ -104,6 +104,7 @@ struct Backpack {
 }
 
 enum Operator {
+    Player,
     GoLeft,
     GoRight,
     Jump,
