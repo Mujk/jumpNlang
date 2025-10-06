@@ -51,7 +51,7 @@ impl Code {
         let mut pos = Vec::new();
         for (y, line) in source.iter().enumerate() {
             for (x, operator) in line.chars().enumerate() {
-                if operator == '?' {
+                if operator == '!' {
                     pos.push(Position::new(x, y));
                 }
             }
