@@ -17,12 +17,12 @@ impl Config {
     }
 }
 
-struct Position {
+struct Player {
     x: usize,
     y: usize,
 }
 
-impl Position {
+impl Player {
     fn new(x: usize, y: usize) -> Self {
         Self { x, y }
     }
@@ -30,7 +30,7 @@ impl Position {
 
 pub struct Code {
     source: Vec<String>,
-    pos: Vec<Position>,
+    players: Vec<Player>,
 }
 
 impl Code {
@@ -48,24 +48,24 @@ impl Code {
             source.push(row);
         }
 
-        let mut pos = Vec::new();
+        let mut players = Vec::new();
         for (y, line) in source.iter().enumerate() {
             for (x, operator) in line.chars().enumerate() {
                 if operator == '!' {
-                    pos.push(Position::new(x, y));
+                    players.push(Player::new(x, y));
                 }
             }
         }
 
-        if pos.len() == 0 {
+        if players.len() == 0 {
             panic!("No starting point (!) in code");
         }
 
-        Self { source, pos }
+        Self { source, players }
     }
 
     pub fn is_running(&self) -> bool {
-        self.pos.len() > 0
+        self.players.len() > 0
     }
 }
 
