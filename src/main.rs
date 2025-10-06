@@ -1,5 +1,6 @@
 use std::{env, process};
 
+use jump_n_lang::Code;
 use jump_n_lang::Config;
 
 fn main() {
@@ -7,4 +8,6 @@ fn main() {
         eprintln!("Problem parsing arguments: {err}");
         process::exit(1);
     });
+
+    let code = Code::build(config);
 }
