@@ -45,7 +45,7 @@ impl Player {
 }
 
 pub struct Code {
-    source: Vec<String>,
+    source: Vec<Vec<Operator>>,
     players: Vec<Player>,
 }
 
@@ -55,20 +55,47 @@ impl Code {
         let reader = BufReader::new(file);
 
         let mut source = Vec::new();
-        for line in reader.lines() {
-            let row: String = line
-                .expect("Should have been able to read the line")
-                .chars()
-                .collect();
-
-            source.push(row);
-        }
-
         let mut players = Vec::new();
-        for (y, line) in source.iter().enumerate() {
-            for (x, operator) in line.chars().enumerate() {
-                if operator == '!' {
-                    players.push(Player::new(x, y));
+        for (y, line) in reader.lines().enumerate() {
+            source.push(Vec::new());
+            let mut is_itembox = false;
+            let mut itembox_value = String::new();
+            for (x, operator) in line.unwrap().chars().enumerate() {
+                if is_itembox && operator.is_numeric() {
+                    itembox_value.push(operator);
+                    continue;
+                }
+                match operator {
+                    '!' => {
+                        source[y].push(Operator::Player);
+                        players.push(Player::new(x, y));
+                    }
+                    '=' => source[y].push(Operator::Ground),
+                    '>' => source[y].push(Operator::GoRight),
+                    '<' => source[y].push(Operator::GoLeft),
+                    ')' => source[y].push(Operator::NextItem),
+                    '(' => source[y].push(Operator::LastItem),
+                    '|' => source[y].push(Operator::End),
+                    '^' => source[y].push(Operator::Jump),
+                    '.' => source[y].push(Operator::Print),
+                    ':' => source[y].push(Operator::PrintChar),
+                    ',' => source[y].push(Operator::Input),
+                    '$' => source[y].push(Operator::PutAway),
+                    '+' => source[y].push(Operator::Add),
+                    '-' => source[y].push(Operator::Sub),
+                    '*' => source[y].push(Operator::Mul),
+                    '/' => source[y].push(Operator::Div),
+                    '%' => source[y].push(Operator::Mod),
+                    '#' => source[y].push(Operator::Process),
+                    '@' => source[y].push(Operator::ProcessWait),
+                    ' ' => source[y].push(Operator::Nothing),
+                    '[' => is_itembox = true,
+                    ']' => {
+                        source[y].push(Operator::Itembox(itembox_value.trim().parse().unwrap()));
+                        itembox_value.clear();
+                        is_itembox = false
+                    }
+                    _ => panic!("Illegal operator"),
                 }
             }
         }
@@ -123,7 +150,8 @@ enum Operator {
     Mod,
     Process,
     ProcessWait,
-    Itembox,
+    Itembox(i32),
+    Nothing,
 }
 
 pub fn run(mut code: Code) {
