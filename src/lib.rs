@@ -20,17 +20,27 @@ impl Config {
 struct Player {
     x: usize,
     y: usize,
+    is_jumping: bool,
     direction: i32,
 }
 
 impl Player {
     fn new(x: usize, y: usize) -> Self {
-        Self { x, y, direction: 1 }
+        Self {
+            x,
+            y,
+            direction: 1,
+            is_jumping: false,
+        }
     }
 
     fn update_position(&mut self) {
-        let new_position = self.x as i32 + self.direction;
-        self.x = new_position as usize;
+        if self.is_jumping {
+            self.y += 1;
+        } else {
+            let new_position = self.x as i32 + self.direction;
+            self.x = new_position as usize;
+        }
     }
 }
 
