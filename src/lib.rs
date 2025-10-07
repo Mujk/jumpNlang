@@ -116,6 +116,10 @@ impl Code {
             player.update_position();
         }
     }
+
+    pub fn get_operator(&self, player: &Player) -> &Operator {
+        &self.source[player.y][player.x]
+    }
 }
 
 struct Item {
