@@ -22,6 +22,8 @@ struct Player {
     y: usize,
     is_jumping: bool,
     direction: i32,
+    hand: Hand,
+    backpack: Backpack,
 }
 
 impl Player {
@@ -31,6 +33,8 @@ impl Player {
             y,
             direction: 1,
             is_jumping: false,
+            hand: Hand { item: None },
+            backpack: Backpack { items: Vec::new() },
         }
     }
 
