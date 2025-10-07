@@ -100,7 +100,9 @@ impl Code {
                     ' ' => source[y].push(Operator::Nothing),
                     '[' => is_itembox = true,
                     ']' => {
-                        source[y].push(Operator::Itembox(itembox_value.trim().parse().unwrap()));
+                        source[y].push(Operator::Itembox(Item {
+                            value: (itembox_value.trim().parse().unwrap()),
+                        }));
                         itembox_value.clear();
                         is_itembox = false
                     }
