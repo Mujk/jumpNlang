@@ -168,7 +168,7 @@ enum Operator {
     Mod,
     Process,
     ProcessWait,
-    Itembox(i32),
+    Itembox(Item),
     Nothing,
 }
 
