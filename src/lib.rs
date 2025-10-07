@@ -17,10 +17,6 @@ impl Config {
     }
 }
 
-struct Itembox {
-    value: Item,
-}
-
 struct Player {
     x: usize,
     y: usize,
