@@ -65,9 +65,13 @@ impl Code {
             let mut is_itembox = false;
             let mut itembox_value = String::new();
             for (x, operator) in line.unwrap().chars().enumerate() {
-                if is_itembox && operator.is_numeric() {
-                    itembox_value.push(operator);
-                    continue;
+                if is_itembox {
+                    if operator.is_numeric() {
+                        itembox_value.push(operator);
+                        continue;
+                    } else if operator == '~' {
+                        // TODO implement put hand value into itembox
+                    }
                 }
                 match operator {
                     '!' => {
