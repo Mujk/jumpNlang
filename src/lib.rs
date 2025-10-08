@@ -168,9 +168,6 @@ enum Operator {
 }
 
 pub fn run(mut code: Code) {
-    let mut hand = Hand(None);
-    let mut backpack = Backpack(Vec::new());
-
     while code.is_running() {
         code.update_positions();
         println!("Run code!");
