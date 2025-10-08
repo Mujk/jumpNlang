@@ -65,11 +65,9 @@ impl Code {
             let mut is_itembox = false;
             let mut itembox_value = String::new();
             for (x, operator) in line.unwrap().chars().enumerate() {
-                if is_itembox {
-                    if operator.is_numeric() || operator == '~' {
-                        itembox_value.push(operator);
-                        continue;
-                    }
+                if is_itembox && operator.is_numeric() || is_itembox && operator == '~' {
+                    itembox_value.push(operator);
+                    continue;
                 }
                 match operator {
                     '!' => {
