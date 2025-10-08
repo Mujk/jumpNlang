@@ -33,8 +33,8 @@ impl Player {
             y,
             direction: 1,
             is_jumping: false,
-            hand: Hand { item: None },
-            backpack: Backpack { items: Vec::new() },
+            hand: Hand(None),
+            backpack: Backpack(Vec::new()),
         }
     }
 
@@ -138,13 +138,9 @@ enum Item {
     Drop,
 }
 
-struct Hand {
-    item: Option<Item>,
-}
+struct Hand(Option<Item>);
 
-struct Backpack {
-    items: Vec<Item>,
-}
+struct Backpack(Vec<Item>);
 
 enum Operator {
     Player,
@@ -172,8 +168,8 @@ enum Operator {
 }
 
 pub fn run(mut code: Code) {
-    let mut hand = Hand { item: None };
-    let mut backpack = Backpack { items: Vec::new() };
+    let mut hand = Hand(None);
+    let mut backpack = Backpack(Vec::new());
 
     while code.is_running() {
         code.update_positions();
