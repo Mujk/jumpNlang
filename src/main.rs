@@ -2,7 +2,8 @@ use std::{env, process};
 
 use jump_n_lang::{Code, Config, run};
 
-fn main() {
+#[tokio::main]
+async fn main() {
     let config = Config::build(env::args()).unwrap_or_else(|err| {
         eprintln!("Problem parsing arguments: {err}");
         process::exit(1);
