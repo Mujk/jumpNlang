@@ -1,5 +1,6 @@
 use std::fs::File;
 use std::io::{BufRead, BufReader};
+use std::thread;
 
 pub struct Config {
     pub file: String,
@@ -175,6 +176,16 @@ pub fn run(mut code: Code) {
     while code.is_running() {
         code.update_positions();
         let players = code.get_players();
-        println!("Run code!");
+
+        let mut handles = vec![];
+        for player in players {
+            let handle = thread::spawn(|| {
+                println!("Player concurrent");
+            });
+            handles.push(handle);
+        }
+        for handle in handles {
+            let _ = handle.join().unwrap();
+        }
     }
 }
