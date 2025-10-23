@@ -131,6 +131,10 @@ impl Code {
     pub fn get_operator(&self, player: &Player) -> &Operator {
         &self.source[player.y][player.x]
     }
+
+    pub fn get_players(&self) -> &Vec<Player> {
+        &self.players
+    }
 }
 
 enum Item {
@@ -170,6 +174,7 @@ pub enum Operator {
 pub fn run(mut code: Code) {
     while code.is_running() {
         code.update_positions();
+        let players = code.get_players();
         println!("Run code!");
     }
 }
