@@ -17,7 +17,7 @@ impl Config {
     }
 }
 
-struct Player {
+pub struct Player {
     x: usize,
     y: usize,
     is_jumping: bool,
@@ -142,7 +142,7 @@ struct Hand(Option<Item>);
 
 struct Backpack(Vec<Item>);
 
-enum Operator {
+pub enum Operator {
     Player,
     GoLeft,
     GoRight,
