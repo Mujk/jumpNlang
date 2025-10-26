@@ -57,6 +57,14 @@ impl Player {
         self.hand.0.take();
     }
 
+    fn backpack_next(&mut self) {
+        self.backpack.next();
+    }
+
+    fn backpack_last(&mut self) {
+        self.backpack.last();
+    }
+
     fn add(&mut self) {
         if let Some(item) = self.hand.0.take() {
             self.backpack.add(item);
@@ -201,11 +209,35 @@ impl Backpack {
         }
     }
 
+    fn len(&self) -> usize {
+        self.items.len()
+    }
+
     fn set_item(&mut self, item: Item) {
         if let Some(pointer) = self.pointer {
             self.items[pointer] = item;
         } else {
             self.items.push(item);
+        }
+    }
+
+    fn next(&mut self) {
+        if let Some(pointer) = self.pointer {
+            if self.len() <= pointer + 1 {
+                self.pointer = Some(pointer + 1);
+            } else {
+                self.pointer = Some(0);
+            }
+        }
+    }
+
+    fn last(&mut self) {
+        if let Some(pointer) = self.pointer {
+            if pointer as i16 - 1 >= 0 {
+                self.pointer = Some(pointer - 1);
+            } else {
+                self.pointer = Some(self.len() - 1);
+            }
         }
     }
 
@@ -277,8 +309,8 @@ fn operation(player: &mut Option<Player>, operator: &mut Operator) {
             Operator::Ground => player.direction = 0,
             Operator::End => end_player = true,
             Operator::PutAway => player.put_away(),
-            Operator::NextItem => todo!(),
-            Operator::LastItem => todo!(),
+            Operator::NextItem => player.backpack_next(),
+            Operator::LastItem => player.backpack_last(),
             Operator::Drop => player.drop_item(),
             Operator::Print => todo!(),
             Operator::PrintChar => todo!(),
