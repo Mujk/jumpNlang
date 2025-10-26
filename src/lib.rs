@@ -1,3 +1,4 @@
+use std::fmt::Display;
 use std::fs::File;
 use std::io::{BufRead, BufReader};
 
@@ -51,6 +52,10 @@ impl Player {
         if let Some(item) = self.hand.0.take() {
             self.backpack.set_item(item);
         }
+    }
+
+    fn print(&self) {
+        println!("{}", self.hand);
     }
 
     fn drop_item(&mut self) {
@@ -196,6 +201,16 @@ impl Clone for Item {
 
 struct Hand(Option<Item>);
 
+impl Display for Hand {
+    fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
+        if let Some(item) = &self.0 {
+            write!(f, "{}", item.0)
+        } else {
+            write!(f, "")
+        }
+    }
+}
+
 struct Backpack {
     pointer: Option<usize>,
     items: Vec<Item>,
@@ -312,7 +327,7 @@ fn operation(player: &mut Option<Player>, operator: &mut Operator) {
             Operator::NextItem => player.backpack_next(),
             Operator::LastItem => player.backpack_last(),
             Operator::Drop => player.drop_item(),
-            Operator::Print => todo!(),
+            Operator::Print => player.print(),
             Operator::PrintChar => todo!(),
             Operator::Input => todo!(),
             Operator::Add => player.add(),
