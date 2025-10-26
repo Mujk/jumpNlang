@@ -116,7 +116,7 @@ impl Code {
                     '[' => is_itembox = true,
                     ']' => {
                         if itembox_value == "~" {
-                            source[y].push(Operator::Itembox(Item::Drop));
+                            source[y].push(Operator::Itembox(Item::Empty));
                         } else {
                             source[y].push(Operator::Itembox(Item::Value(
                                 itembox_value.trim().parse().unwrap(),
