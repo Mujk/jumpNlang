@@ -172,29 +172,35 @@ pub enum Operator {
     Nothing,
 }
 
-fn operation(player: &mut Player, operator: Operator) {
-    match operator {
-        Operator::GoLeft => player.direction = -1,
-        Operator::GoRight => player.direction = 1,
-        Operator::Jump => todo!(),
-        Operator::Ground => player.direction = 0,
-        Operator::End => todo!(),
-        Operator::PutAway => todo!(),
-        Operator::NextItem => todo!(),
-        Operator::LastItem => todo!(),
-        Operator::Drop => todo!(),
-        Operator::Print => todo!(),
-        Operator::PrintChar => todo!(),
-        Operator::Input => todo!(),
-        Operator::Add => todo!(),
-        Operator::Sub => todo!(),
-        Operator::Mul => todo!(),
-        Operator::Div => todo!(),
-        Operator::Mod => todo!(),
-        Operator::Process => todo!(),
-        Operator::ProcessWait => todo!(),
-        Operator::Itembox(item) => player.hand.0 = Some(item),
-        _ => return,
+fn operation(player: &mut Option<Player>, operator: Operator) {
+    let mut end_player = false;
+    if let Some(player) = player {
+        match operator {
+            Operator::GoLeft => player.direction = -1,
+            Operator::GoRight => player.direction = 1,
+            Operator::Jump => todo!(),
+            Operator::Ground => player.direction = 0,
+            Operator::End => end_player = true,
+            Operator::PutAway => todo!(),
+            Operator::NextItem => todo!(),
+            Operator::LastItem => todo!(),
+            Operator::Drop => todo!(),
+            Operator::Print => todo!(),
+            Operator::PrintChar => todo!(),
+            Operator::Input => todo!(),
+            Operator::Add => todo!(),
+            Operator::Sub => todo!(),
+            Operator::Mul => todo!(),
+            Operator::Div => todo!(),
+            Operator::Mod => todo!(),
+            Operator::Process => todo!(),
+            Operator::ProcessWait => todo!(),
+            Operator::Itembox(item) => player.hand.0 = Some(item),
+            _ => return,
+        }
+    }
+    if end_player {
+        player.take();
     }
 }
 
