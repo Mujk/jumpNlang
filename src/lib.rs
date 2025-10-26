@@ -46,6 +46,12 @@ impl Player {
             self.x = new_position as usize;
         }
     }
+
+    fn put_away(&mut self) {
+        if let Some(item) = self.hand.0.take() {
+            self.backpack.set_item(item);
+        }
+    }
 }
 
 pub struct Players(Vec<Option<Player>>);
@@ -149,15 +155,23 @@ impl Clone for Item {
 struct Hand(Option<Item>);
 
 struct Backpack {
-    pointer: u32,
+    pointer: Option<usize>,
     items: Vec<Item>,
 }
 
 impl Backpack {
     fn new() -> Self {
         Backpack {
-            pointer: 0,
+            pointer: None,
             items: Vec::new(),
+        }
+    }
+
+    fn set_item(&mut self, item: Item) {
+        if let Some(pointer) = self.pointer {
+            self.items[pointer] = item;
+        } else {
+            self.items.push(item);
         }
     }
 }
@@ -196,7 +210,7 @@ fn operation(player: &mut Option<Player>, operator: &mut Operator) {
             Operator::Jump => todo!(),
             Operator::Ground => player.direction = 0,
             Operator::End => end_player = true,
-            Operator::PutAway => todo!(),
+            Operator::PutAway => player.put_away(),
             Operator::NextItem => todo!(),
             Operator::LastItem => todo!(),
             Operator::Drop => todo!(),
