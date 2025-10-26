@@ -35,7 +35,7 @@ impl Player {
             direction: 1,
             is_jumping: false,
             hand: Hand(None),
-            backpack: Backpack(Vec::new()),
+            backpack: Backpack::new(),
         }
     }
 
@@ -149,7 +149,19 @@ impl Clone for Item {
 
 struct Hand(Option<Item>);
 
-struct Backpack(Vec<Item>);
+struct Backpack {
+    pointer: i32,
+    items: Vec<Item>,
+}
+
+impl Backpack {
+    fn new() -> Self {
+        Backpack {
+            pointer: 1,
+            items: Vec::new(),
+        }
+    }
+}
 
 pub enum Operator {
     Player,
