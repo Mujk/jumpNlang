@@ -149,14 +149,14 @@ impl Clone for Item {
 struct Hand(Option<Item>);
 
 struct Backpack {
-    pointer: i32,
+    pointer: u32,
     items: Vec<Item>,
 }
 
 impl Backpack {
     fn new() -> Self {
         Backpack {
-            pointer: 1,
+            pointer: 0,
             items: Vec::new(),
         }
     }
