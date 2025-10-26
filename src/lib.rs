@@ -248,7 +248,7 @@ impl Backpack {
 
     fn last(&mut self) {
         if let Some(pointer) = self.pointer {
-            if pointer as i16 - 1 >= 0 {
+            if pointer as i16 - 1 < 0 {
                 self.pointer = Some(pointer - 1);
             } else {
                 self.pointer = Some(self.len() - 1);
