@@ -138,7 +138,7 @@ impl Code {
 
 enum Item {
     Value(i32),
-    Drop,
+    Empty,
 }
 
 struct Hand(Option<Item>);
