@@ -172,8 +172,8 @@ pub enum Operator {
 
 fn operation(player: &mut Player, operator: Operator) {
     match operator {
-        Operator::GoLeft => todo!(),
-        Operator::GoRight => todo!(),
+        Operator::GoLeft => player.direction = -1,
+        Operator::GoRight => player.direction = 1,
         Operator::Jump => todo!(),
         Operator::Ground => todo!(),
         Operator::End => todo!(),
