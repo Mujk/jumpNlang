@@ -48,20 +48,22 @@ impl Player {
     }
 }
 
-pub struct Players(Vec<Player>);
+pub struct Players(Vec<Option<Player>>);
 
 impl Players {
     pub fn has_players_left(&self) -> bool {
         self.0.len() > 0
     }
 
-    pub fn get_players(&self) -> &Vec<Player> {
+    pub fn get_players(&self) -> &Vec<Option<Player>> {
         &self.0
     }
 
     pub fn update_positions(&mut self) {
         for player in &mut self.0 {
-            player.update_position();
+            if let Some(player) = player {
+                player.update_position();
+            }
         }
     }
 }
@@ -89,7 +91,7 @@ impl Code {
                 match operator {
                     '!' => {
                         source[y].push(Operator::Player);
-                        players.push(Player::new(x, y));
+                        players.push(Some(Player::new(x, y)));
                     }
                     '=' => source[y].push(Operator::Ground),
                     '>' => source[y].push(Operator::GoRight),
@@ -202,7 +204,9 @@ pub fn run(mut code: Code, mut players: Players) {
         let players = players.get_players();
 
         for player in players {
-            let operator = code.get_operator(player);
+            if let Some(player) = player {
+                let operator = code.get_operator(player);
+            }
         }
     }
 }
