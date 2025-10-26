@@ -175,7 +175,7 @@ fn operation(player: &mut Player, operator: Operator) {
         Operator::GoLeft => player.direction = -1,
         Operator::GoRight => player.direction = 1,
         Operator::Jump => todo!(),
-        Operator::Ground => todo!(),
+        Operator::Ground => player.direction = 0,
         Operator::End => todo!(),
         Operator::PutAway => todo!(),
         Operator::NextItem => todo!(),
