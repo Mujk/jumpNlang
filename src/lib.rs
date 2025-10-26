@@ -1,6 +1,5 @@
 use std::fs::File;
 use std::io::{BufRead, BufReader};
-use std::thread;
 
 pub struct Config {
     pub file: String,
@@ -49,13 +48,30 @@ impl Player {
     }
 }
 
+pub struct Players(Vec<Player>);
+
+impl Players {
+    pub fn has_players_left(&self) -> bool {
+        self.0.len() > 0
+    }
+
+    pub fn get_players(&self) -> &Vec<Player> {
+        &self.0
+    }
+
+    pub fn update_positions(&mut self) {
+        for player in &mut self.0 {
+            player.update_position();
+        }
+    }
+}
+
 pub struct Code {
     source: Vec<Vec<Operator>>,
-    players: Vec<Player>,
 }
 
 impl Code {
-    pub fn build(config: Config) -> Result<Self, &'static str> {
+    pub fn build(config: Config) -> Result<(Self, Players), &'static str> {
         let file = File::open(config.file).expect("Should have been able to read the file");
         let reader = BufReader::new(file);
 
@@ -112,29 +128,11 @@ impl Code {
             }
         }
 
-        if players.len() == 0 {
-            return Err("No starting point (!) in code");
-        }
-
-        Ok(Self { source, players })
-    }
-
-    pub fn is_running(&self) -> bool {
-        self.players.len() > 0
-    }
-
-    pub fn update_positions(&mut self) {
-        for player in &mut self.players {
-            player.update_position();
-        }
+        Ok((Self { source }, Players(players)))
     }
 
     pub fn get_operator(&self, player: &Player) -> &Operator {
         &self.source[player.y][player.x]
-    }
-
-    pub fn get_players(&self) -> &Vec<Player> {
-        &self.players
     }
 }
 
@@ -172,20 +170,40 @@ pub enum Operator {
     Nothing,
 }
 
-pub fn run(mut code: Code) {
-    while code.is_running() {
-        code.update_positions();
-        let players = code.get_players();
+fn operation(player: &mut Player, operator: Operator) {
+    match operator {
+        Operator::Player => todo!(),
+        Operator::GoLeft => todo!(),
+        Operator::GoRight => todo!(),
+        Operator::Jump => todo!(),
+        Operator::Ground => todo!(),
+        Operator::End => todo!(),
+        Operator::PutAway => todo!(),
+        Operator::NextItem => todo!(),
+        Operator::LastItem => todo!(),
+        Operator::Drop => todo!(),
+        Operator::Print => todo!(),
+        Operator::PrintChar => todo!(),
+        Operator::Input => todo!(),
+        Operator::Add => todo!(),
+        Operator::Sub => todo!(),
+        Operator::Mul => todo!(),
+        Operator::Div => todo!(),
+        Operator::Mod => todo!(),
+        Operator::Process => todo!(),
+        Operator::ProcessWait => todo!(),
+        Operator::Itembox(item) => todo!(),
+        Operator::Nothing => todo!(),
+    }
+}
 
-        let mut handles = vec![];
+pub fn run(mut code: Code, mut players: Players) {
+    while players.has_players_left() {
+        players.update_positions();
+        let players = players.get_players();
+
         for player in players {
-            let handle = thread::spawn(|| {
-                println!("Player concurrent");
-            });
-            handles.push(handle);
-        }
-        for handle in handles {
-            let _ = handle.join().unwrap();
+            let operator = code.get_operator(player);
         }
     }
 }
