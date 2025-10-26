@@ -198,7 +198,7 @@ fn operation(player: &mut Player, operator: Operator) {
     }
 }
 
-pub fn run(mut code: Code, mut players: Players) {
+pub fn run(code: Code, mut players: Players) {
     while players.has_players_left() {
         players.update_positions();
         let players = players.get_players();
