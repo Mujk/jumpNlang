@@ -1,3 +1,4 @@
+use std::clone;
 use std::fs::File;
 use std::io::{BufRead, BufReader};
 
@@ -116,11 +117,11 @@ impl Code {
                     '[' => is_itembox = true,
                     ']' => {
                         if itembox_value == "~" {
-                            source[y].push(Operator::Itembox(Item::Empty));
+                            source[y].push(Operator::Itembox(None));
                         } else {
-                            source[y].push(Operator::Itembox(Item::Value(
+                            source[y].push(Operator::Itembox(Some(Item(
                                 itembox_value.trim().parse().unwrap(),
-                            )));
+                            ))));
                         }
                         itembox_value.clear();
                         is_itembox = false
@@ -138,9 +139,12 @@ impl Code {
     }
 }
 
-enum Item {
-    Value(i32),
-    Empty,
+pub struct Item(i32);
+
+impl Clone for Item {
+    fn clone(&self) -> Self {
+        Self(self.0.clone())
+    }
 }
 
 struct Hand(Option<Item>);
@@ -168,11 +172,11 @@ pub enum Operator {
     Mod,
     Process,
     ProcessWait,
-    Itembox(Item),
+    Itembox(Option<Item>),
     Nothing,
 }
 
-fn operation(player: &mut Option<Player>, operator: Operator) {
+fn operation(player: &mut Option<Player>, operator: &mut Operator) {
     let mut end_player = false;
     if let Some(player) = player {
         match operator {
@@ -195,7 +199,8 @@ fn operation(player: &mut Option<Player>, operator: Operator) {
             Operator::Mod => todo!(),
             Operator::Process => todo!(),
             Operator::ProcessWait => todo!(),
-            Operator::Itembox(item) => player.hand.0 = Some(item),
+            Operator::Itembox(Some(item)) => player.hand.0 = Some(item.clone()),
+            Operator::Itembox(None) => *operator = Operator::Itembox(player.hand.0.take()),
             _ => return,
         }
     }
