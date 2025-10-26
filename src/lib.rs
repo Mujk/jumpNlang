@@ -53,6 +53,10 @@ impl Player {
         }
     }
 
+    fn drop_item(&mut self) {
+        self.hand.0.take();
+    }
+
     fn add(&mut self) {
         if let Some(item) = self.hand.0.take() {
             self.backpack.add(item);
@@ -227,7 +231,7 @@ fn operation(player: &mut Option<Player>, operator: &mut Operator) {
             Operator::PutAway => player.put_away(),
             Operator::NextItem => todo!(),
             Operator::LastItem => todo!(),
-            Operator::Drop => todo!(),
+            Operator::Drop => player.drop_item(),
             Operator::Print => todo!(),
             Operator::PrintChar => todo!(),
             Operator::Input => todo!(),
