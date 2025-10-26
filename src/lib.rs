@@ -191,7 +191,7 @@ fn operation(player: &mut Player, operator: Operator) {
         Operator::Mod => todo!(),
         Operator::Process => todo!(),
         Operator::ProcessWait => todo!(),
-        Operator::Itembox(item) => todo!(),
+        Operator::Itembox(item) => player.hand.0 = Some(item),
         _ => return,
     }
 }
