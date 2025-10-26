@@ -62,6 +62,30 @@ impl Player {
             self.backpack.add(item);
         }
     }
+
+    fn sub(&mut self) {
+        if let Some(item) = self.hand.0.take() {
+            self.backpack.sub(item);
+        }
+    }
+
+    fn mul(&mut self) {
+        if let Some(item) = self.hand.0.take() {
+            self.backpack.mul(item);
+        }
+    }
+
+    fn div(&mut self) {
+        if let Some(item) = self.hand.0.take() {
+            self.backpack.div(item);
+        }
+    }
+
+    fn modulo(&mut self) {
+        if let Some(item) = self.hand.0.take() {
+            self.backpack.modulo(item);
+        }
+    }
 }
 
 pub struct Players(Vec<Option<Player>>);
@@ -192,6 +216,30 @@ impl Backpack {
             self.items.push(item);
         }
     }
+
+    fn sub(&mut self, item: Item) {
+        if let Some(pointer) = self.pointer {
+            self.items[pointer].0 -= item.0;
+        }
+    }
+
+    fn mul(&mut self, item: Item) {
+        if let Some(pointer) = self.pointer {
+            self.items[pointer].0 *= item.0;
+        }
+    }
+
+    fn div(&mut self, item: Item) {
+        if let Some(pointer) = self.pointer {
+            self.items[pointer].0 /= item.0;
+        }
+    }
+
+    fn modulo(&mut self, item: Item) {
+        if let Some(pointer) = self.pointer {
+            self.items[pointer].0 %= item.0;
+        }
+    }
 }
 
 pub enum Operator {
@@ -236,10 +284,10 @@ fn operation(player: &mut Option<Player>, operator: &mut Operator) {
             Operator::PrintChar => todo!(),
             Operator::Input => todo!(),
             Operator::Add => player.add(),
-            Operator::Sub => todo!(),
-            Operator::Mul => todo!(),
-            Operator::Div => todo!(),
-            Operator::Mod => todo!(),
+            Operator::Sub => player.sub(),
+            Operator::Mul => player.mul(),
+            Operator::Div => player.div(),
+            Operator::Mod => player.modulo(),
             Operator::Process => todo!(),
             Operator::ProcessWait => todo!(),
             Operator::Itembox(None) => *operator = Operator::Itembox(player.hand.0.take()),
