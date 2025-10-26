@@ -52,7 +52,7 @@ pub struct Players(Vec<Option<Player>>);
 
 impl Players {
     pub fn has_players_left(&self) -> bool {
-        self.0.len() > 0
+        self.0.iter().filter(|e| e.is_some()).count() > 0
     }
 
     pub fn get_players(&self) -> &Vec<Option<Player>> {
