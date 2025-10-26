@@ -52,6 +52,12 @@ impl Player {
             self.backpack.set_item(item);
         }
     }
+
+    fn add(&mut self) {
+        if let Some(item) = self.hand.0.take() {
+            self.backpack.add(item);
+        }
+    }
 }
 
 pub struct Players(Vec<Option<Player>>);
@@ -174,6 +180,14 @@ impl Backpack {
             self.items.push(item);
         }
     }
+
+    fn add(&mut self, item: Item) {
+        if let Some(pointer) = self.pointer {
+            self.items[pointer].0 += item.0;
+        } else {
+            self.items.push(item);
+        }
+    }
 }
 
 pub enum Operator {
@@ -217,7 +231,7 @@ fn operation(player: &mut Option<Player>, operator: &mut Operator) {
             Operator::Print => todo!(),
             Operator::PrintChar => todo!(),
             Operator::Input => todo!(),
-            Operator::Add => todo!(),
+            Operator::Add => player.add(),
             Operator::Sub => todo!(),
             Operator::Mul => todo!(),
             Operator::Div => todo!(),
