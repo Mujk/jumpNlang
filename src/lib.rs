@@ -60,6 +60,13 @@ impl Player {
         println!("{}", self.hand);
     }
 
+    fn print_char(&self) {
+        if let Some(ref item) = self.hand.0 {
+            println!("{}", item.0 as char);
+        }
+        println!("");
+    }
+
     fn drop_item(&mut self) {
         self.hand.0.take();
     }
@@ -183,7 +190,7 @@ impl Code {
     }
 }
 
-pub struct Item(i32);
+pub struct Item(u8);
 
 impl Clone for Item {
     fn clone(&self) -> Self {
@@ -320,7 +327,7 @@ fn operation(player: &mut Option<Player>, operator: &mut Operator) {
             Operator::LastItem => player.backpack_last(),
             Operator::Drop => player.drop_item(),
             Operator::Print => player.print(),
-            Operator::PrintChar => todo!(),
+            Operator::PrintChar => player.print_char(),
             Operator::Input => todo!(),
             Operator::Add => player.add(),
             Operator::Sub => player.sub(),
