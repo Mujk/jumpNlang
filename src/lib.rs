@@ -2,6 +2,8 @@ use std::fmt::Display;
 use std::fs::File;
 use std::io::{BufRead, BufReader};
 
+type Players = Vec<Option<Player>>;
+
 pub struct Config {
     pub file: String,
 }
@@ -99,31 +101,21 @@ impl Player {
             self.backpack.modulo(item);
         }
     }
-}
 
-pub struct Players(Vec<Option<Player>>);
-
-impl Players {
-    pub fn has_players_left(&self) -> bool {
-        self.0.iter().filter(|e| e.is_some()).count() > 0
+    fn go_left(&mut self) {
+        self.direction -= 1;
     }
 
-    pub fn get_players(&self) -> &Vec<Option<Player>> {
-        &self.0
+    fn go_right(&mut self) {
+        self.direction += 1;
     }
 
-    pub fn update_positions(&mut self) {
-        for player in &mut self.0 {
-            if let Some(player) = player {
-                player.update_position();
-            }
-        }
+    fn hold(&mut self) {
+        self.direction = 0;
     }
 }
 
-pub struct Code {
-    source: Vec<Vec<Operator>>,
-}
+pub struct Code(Vec<Vec<Operator>>);
 
 impl Code {
     pub fn build(config: Config) -> Result<(Self, Players), &'static str> {
@@ -183,11 +175,11 @@ impl Code {
             }
         }
 
-        Ok((Self { source }, Players(players)))
+        Ok((Self(source), players))
     }
 
-    pub fn get_operator(&self, player: &Player) -> &Operator {
-        &self.source[player.y][player.x]
+    pub fn get_operator(&mut self, player: &Player) -> &mut Operator {
+        &mut self.0[player.y][player.x]
     }
 }
 
@@ -318,10 +310,10 @@ fn operation(player: &mut Option<Player>, operator: &mut Operator) {
     let mut end_player = false;
     if let Some(player) = player {
         match operator {
-            Operator::GoLeft => player.direction = -1,
-            Operator::GoRight => player.direction = 1,
+            Operator::GoLeft => player.go_left(),
+            Operator::GoRight => player.go_right(),
             Operator::Jump => todo!(),
-            Operator::Ground => player.direction = 0,
+            Operator::Ground => player.hold(),
             Operator::End => end_player = true,
             Operator::PutAway => player.put_away(),
             Operator::NextItem => player.backpack_next(),
@@ -351,14 +343,29 @@ fn operation(player: &mut Option<Player>, operator: &mut Operator) {
     }
 }
 
-pub fn run(code: Code, mut players: Players) {
-    while players.has_players_left() {
-        players.update_positions();
-        let players = players.get_players();
+pub fn has_players_left(players: &Players) -> bool {
+    players.iter().filter(|e| e.is_some()).count() > 0
+}
 
-        for player in players {
+pub fn update_positions(players: &mut Players) {
+    for player in players {
+        if let Some(player) = player {
+            player.update_position();
+        }
+    }
+}
+
+pub fn run(mut code: Code, mut players: Players) {
+    while has_players_left(&players) {
+        update_positions(&mut players);
+
+        for player in &mut players {
+            let mut operator = None;
             if let Some(player) = player {
-                let operator = code.get_operator(player);
+                operator = Some(code.get_operator(player));
+            }
+            if let Some(operator) = operator {
+                operation(player, operator);
             }
         }
     }
