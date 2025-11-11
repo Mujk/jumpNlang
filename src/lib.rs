@@ -334,8 +334,6 @@ fn operation(player: &mut Option<Player>, operator: &mut Operator) {
             Operator::Mul => player.mul(),
             Operator::Div => player.div(),
             Operator::Mod => player.modulo(),
-            Operator::Process => todo!(),
-            Operator::ProcessWait => todo!(),
             Operator::Itembox(None) => *operator = Operator::Itembox(player.hand.0.take()),
             Operator::Itembox(Some(item)) => {
                 player.hand.0 = Some(item.clone());
