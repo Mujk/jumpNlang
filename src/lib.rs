@@ -162,8 +162,6 @@ impl Code {
                     '*' => source[y].push(Operator::Mul),
                     '/' => source[y].push(Operator::Div),
                     '%' => source[y].push(Operator::Mod),
-                    '#' => source[y].push(Operator::Process),
-                    '@' => source[y].push(Operator::ProcessWait),
                     ' ' => source[y].push(Operator::Nothing),
                     '[' => is_itembox = true,
                     ']' => {
@@ -307,8 +305,6 @@ pub enum Operator {
     Mul,
     Div,
     Mod,
-    Process,
-    ProcessWait,
     Itembox(Option<Item>),
     Nothing,
 }
