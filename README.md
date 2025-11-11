@@ -6,6 +6,7 @@ The code is structured like a 2D jump ’n’ Run game. Variables can be picked 
 Each process has one main variable called hand. Other variables are stored in an array called backpack. There is a pointer for the current backpack item. The hand item can interact with the current item in the backpack. Items are always numbers.
 
 ## operators
+```
 ! => spawns a new process. Moves to the right by default 
 = => ground. A process needs a ground beneath or else it moves down.
 > => The process will go right in the future
@@ -25,3 +26,4 @@ $ => Add item to the end of the backpack
 / => Divide hand item from current backpack item
 % => Modulo hand item from current backpack item
 [] => itembox. You can store a number in it
+```
